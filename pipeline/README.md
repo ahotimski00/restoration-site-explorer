@@ -19,12 +19,12 @@ that step.
 
 ## Sources
 
-| Data | Version | Access | License |
-| --- | --- | --- | --- |
-| State and county boundaries | Census cartographic boundary files 2024, 1:500k | [`cb_2024_us_state_500k.zip`](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip), [`cb_2024_us_county_500k.zip`](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip) | Public domain |
-| Land cover | Annual NLCD Collection 1 v1, 2024 land cover (`Annual_NLCD_LndCov_2024_CU_C1V1.tif`), 30 m | Cloud-Optimized GeoTIFF on the [Source Cooperative mirror](https://source.coop/kylebarron) of the USGS bucket `s3://usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/`, which is requester-pays | Public domain (USGS) |
-| Protected areas | PAD-US 4.1 (March 2025), New Jersey state file | [ScienceBase item 6759abcfd34edfeb8710a004](https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004), file `PADUS4_1_State_NJ_GDB_KMZ.zip` (213 MB) | Public domain (USGS) |
-| Hex grid | [H3](https://h3geo.org/) resolution 8 (~74 ha cells) | `h3` Python package | Apache 2.0 |
+| Data                        | Version                                                                                    | Access                                                                                                                                                                                                             | License              |
+| --------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| State and county boundaries | Census cartographic boundary files 2024, 1:500k                                            | [`cb_2024_us_state_500k.zip`](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip), [`cb_2024_us_county_500k.zip`](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip) | Public domain        |
+| Land cover                  | Annual NLCD Collection 1 v1, 2024 land cover (`Annual_NLCD_LndCov_2024_CU_C1V1.tif`), 30 m | Cloud-Optimized GeoTIFF on the [Source Cooperative mirror](https://source.coop/kylebarron) of the USGS bucket `s3://usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/`, which is requester-pays                          | Public domain (USGS) |
+| Protected areas             | PAD-US 4.1 (March 2025), New Jersey state file                                             | [ScienceBase item 6759abcfd34edfeb8710a004](https://www.sciencebase.gov/catalog/item/6759abcfd34edfeb8710a004), file `PADUS4_1_State_NJ_GDB_KMZ.zip` (213 MB)                                                      | Public domain (USGS) |
+| Hex grid                    | [H3](https://h3geo.org/) resolution 8 (~74 ha cells)                                       | `h3` Python package                                                                                                                                                                                                | Apache 2.0           |
 
 Annual NLCD Collection 1.2 (adding 2025) has since been released; when a public
 COG copy is available, change `NLCD_YEAR` and `NLCD_URL` in `config.py`.
@@ -51,6 +51,7 @@ COG copy is available, change `NLCD_YEAR` and `NLCD_URL` in `config.py`.
 
    The dominant degraded type is whichever of the four degraded classes covers
    the most of the hex.
+
 5. **Protection.** PAD-US 4.1 combined layer (fee, easement, designation and
    other records). Proclamation boundaries are dropped because they mark
    administrative outlines, not protected land. Invalid geometries are repaired
@@ -111,13 +112,13 @@ score = round(100 * (raw - min(raw)) / (max(raw) - min(raw)))
 
 ## Output fields
 
-| Field | Meaning |
-| --- | --- |
-| `id` | H3 cell index |
-| `score` | 0-100 restoration opportunity score |
-| `county` | County containing the hex center |
-| `area_ha` | Hex area (ha) |
-| `degraded_ha` | Degraded land in the hex (ha) |
-| `dominant_degraded` | `cultivated`, `pasture`, `barren` or `developed_open` |
-| `protection` | `gap12`, `gap3`, `gap4` or `unprotected` |
-| `pct_*` | Whole percent of the hex in each group: `degraded`, `cultivated`, `pasture`, `barren`, `developed_open`, `forest`, `wetland`, `other_natural`, `developed`, `water`, `protected`; `pct_neighbor_natural` is the neighbor mean |
+| Field               | Meaning                                                                                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                | H3 cell index                                                                                                                                                                                                                 |
+| `score`             | 0-100 restoration opportunity score                                                                                                                                                                                           |
+| `county`            | County containing the hex center                                                                                                                                                                                              |
+| `area_ha`           | Hex area (ha)                                                                                                                                                                                                                 |
+| `degraded_ha`       | Degraded land in the hex (ha)                                                                                                                                                                                                 |
+| `dominant_degraded` | `cultivated`, `pasture`, `barren` or `developed_open`                                                                                                                                                                         |
+| `protection`        | `gap12`, `gap3`, `gap4` or `unprotected`                                                                                                                                                                                      |
+| `pct_*`             | Whole percent of the hex in each group: `degraded`, `cultivated`, `pasture`, `barren`, `developed_open`, `forest`, `wetland`, `other_natural`, `developed`, `water`, `protected`; `pct_neighbor_natural` is the neighbor mean |

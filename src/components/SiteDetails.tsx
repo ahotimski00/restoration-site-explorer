@@ -7,10 +7,12 @@ import { LandCoverBar } from './LandCoverBar';
 
 interface Props {
   site: Site;
+  /** True when the current filters hide this site on the map. */
+  hiddenByFilters: boolean;
   onClose: () => void;
 }
 
-export function SiteDetails({ site, onClose }: Props) {
+export function SiteDetails({ site, hiddenByFilters, onClose }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const band = scoreClass(site.score);
 
@@ -40,7 +42,7 @@ export function SiteDetails({ site, onClose }: Props) {
           type="button"
           className="icon-button"
           onClick={onClose}
-          aria-label="Close site details"
+          aria-label="Close site details and show filters"
         >
           ×
         </button>
@@ -54,6 +56,10 @@ export function SiteDetails({ site, onClose }: Props) {
           {formatScore(site.score)}
         </span>
       </p>
+
+      {hiddenByFilters && (
+        <p className="notice">This site is hidden on the map by the current filters.</p>
+      )}
 
       <h3>Why this site</h3>
       <p className="details__why">{buildWhySummary(site)}</p>

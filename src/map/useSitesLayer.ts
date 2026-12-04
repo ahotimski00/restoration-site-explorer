@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import type MapView from '@arcgis/core/views/MapView';
 import type GeoJSONLayerView from '@arcgis/core/views/layers/GeoJSONLayerView';
 import type { LoadStatus } from '../types/site';
-import { createSitesLayer } from './sitesLayer';
+import { applyLayerFilter, createSitesLayer } from './sitesLayer';
 
 interface Options {
   view: MapView | null;
   geojsonUrl: string | null;
   selectedId: string | null;
+  /** SQL where clause from the sidebar filters, applied on the client. */
+  where: string;
   onSelect: (id: string | null) => void;
 }
 
@@ -29,6 +31,7 @@ export function useSitesLayer({
   view,
   geojsonUrl,
   selectedId,
+  where,
   onSelect,
 }: Options): UseSitesLayerResult {
   const [layerView, setLayerView] = useState<GeoJSONLayerView | null>(null);
@@ -78,6 +81,11 @@ export function useSitesLayer({
       setStatus('loading');
     };
   }, [view, geojsonUrl]);
+
+  useEffect(() => {
+    if (!layerView) return;
+    applyLayerFilter(layerView, where);
+  }, [layerView, where]);
 
   useEffect(() => {
     if (!layerView || !selectedId) return;

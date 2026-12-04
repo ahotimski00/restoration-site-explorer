@@ -144,14 +144,135 @@ body,
 }
 
 /* ---- Intro ---- */
-.intro p {
-  margin: 0 0 0.75rem;
+.intro {
+  margin: 0 0 1rem;
   line-height: 1.5;
+  font-size: 0.9rem;
+  color: var(--color-muted);
 }
 
-.intro__count {
+/* ---- Panels ---- */
+.panel {
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.link-button {
+  padding: 0.2rem 0.3rem;
+  border: none;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:disabled {
   color: var(--color-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.fieldset {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: none;
+}
+
+.fieldset legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.range {
+  margin-bottom: 0.4rem;
+}
+
+.range__label {
+  display: flex;
+  justify-content: space-between;
   font-size: 0.9rem;
+}
+
+.range__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.range input {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-accent);
+}
+
+/* ---- Charts ---- */
+.stat-line {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.chart-title {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.chart {
+  position: relative;
+}
+
+.chart--histogram {
+  height: 160px;
+}
+
+.chart--landcover {
+  height: 220px;
+}
+
+.empty,
+.notice {
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  background: #fbf3dc;
+  font-size: 0.9rem;
+}
+
+.notice {
+  margin: 0.75rem 0 0;
 }
 
 /* ---- Legend ---- */

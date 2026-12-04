@@ -10,12 +10,20 @@ interface Props {
   dataError: string | null;
   geojsonUrl: string | null;
   selectedId: string | null;
+  where: string;
   onSelect: (id: string | null) => void;
 }
 
-export function MapPanel({ dataStatus, dataError, geojsonUrl, selectedId, onSelect }: Props) {
+export function MapPanel({
+  dataStatus,
+  dataError,
+  geojsonUrl,
+  selectedId,
+  where,
+  onSelect,
+}: Props) {
   const { containerRef, view, status, error } = useMapView(API_KEY);
-  const layer = useSitesLayer({ view, geojsonUrl, selectedId, onSelect });
+  const layer = useSitesLayer({ view, geojsonUrl, selectedId, where, onSelect });
 
   const failure =
     status === 'error'
