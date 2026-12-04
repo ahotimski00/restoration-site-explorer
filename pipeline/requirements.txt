@@ -1,0 +1,3 @@
+# cogsieve pinned to a commit for reproducibility (brings geopandas, rasterio, shapely, exactextract)
+cogsieve @ git+https://github.com/ahotimski00/cogsieve.git@d9faf0fce547eb4f947f44fd02b12a150e02c9c0
+h3>=4.1,<5
