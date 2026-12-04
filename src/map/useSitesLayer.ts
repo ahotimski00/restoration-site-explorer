@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type MapView from '@arcgis/core/views/MapView';
 import type GeoJSONLayerView from '@arcgis/core/views/layers/GeoJSONLayerView';
+import { prefersReducedMotion } from '../lib/motion';
 import type { LoadStatus } from '../types/site';
 import { applyLayerFilter, createSitesLayer } from './sitesLayer';
 
@@ -10,8 +11,13 @@ interface Options {
   selectedId: string | null;
   /** SQL where clause from the sidebar filters, applied on the client. */
   where: string;
+  /** Set to a new object to pan and zoom to a site (e.g. picked from a list). */
+  zoomRequest: { id: string } | null;
   onSelect: (id: string | null) => void;
 }
+
+/** Zoom level for a single ~74 ha hexagon with some context around it. */
+const SITE_ZOOM = 12;
 
 export interface UseSitesLayerResult {
   layerView: GeoJSONLayerView | null;
@@ -32,6 +38,7 @@ export function useSitesLayer({
   geojsonUrl,
   selectedId,
   where,
+  zoomRequest,
   onSelect,
 }: Options): UseSitesLayerResult {
   const [layerView, setLayerView] = useState<GeoJSONLayerView | null>(null);
@@ -99,6 +106,30 @@ export function useSitesLayer({
       handle?.remove();
     };
   }, [layerView, selectedId]);
+
+  useEffect(() => {
+    if (!view || !layerView || !zoomRequest) return;
+    const controller = new AbortController();
+    void layerView.layer
+      .queryFeatures(
+        { where: `id = ${sqlString(zoomRequest.id)}`, returnGeometry: true },
+        { signal: controller.signal },
+      )
+      .then((result) => {
+        const geometry = result.features[0]?.geometry;
+        if (!geometry || controller.signal.aborted) return;
+        return view.goTo(
+          { target: geometry, zoom: Math.max(view.zoom, SITE_ZOOM) },
+          { animate: !prefersReducedMotion(), signal: controller.signal },
+        );
+      })
+      .catch(() => {
+        // Aborted or interrupted navigation is expected when the user acts first.
+      });
+    return () => {
+      controller.abort();
+    };
+  }, [view, layerView, zoomRequest]);
 
   return { layerView, status };
 }

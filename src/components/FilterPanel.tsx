@@ -58,7 +58,9 @@ export function FilterPanel({ filters, onChange }: Props) {
   return (
     <section className="panel" aria-labelledby="filters-heading">
       <div className="panel__header">
-        <h2 id="filters-heading">Filters</h2>
+        <h2 id="filters-heading" tabIndex={-1}>
+          Filters
+        </h2>
         <button
           type="button"
           className="link-button"

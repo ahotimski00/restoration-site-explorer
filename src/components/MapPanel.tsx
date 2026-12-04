@@ -11,6 +11,7 @@ interface Props {
   geojsonUrl: string | null;
   selectedId: string | null;
   where: string;
+  zoomRequest: { id: string } | null;
   onSelect: (id: string | null) => void;
 }
 
@@ -20,10 +21,18 @@ export function MapPanel({
   geojsonUrl,
   selectedId,
   where,
+  zoomRequest,
   onSelect,
 }: Props) {
   const { containerRef, view, status, error } = useMapView(API_KEY);
-  const layer = useSitesLayer({ view, geojsonUrl, selectedId, where, onSelect });
+  const layer = useSitesLayer({
+    view,
+    geojsonUrl,
+    selectedId,
+    where,
+    zoomRequest,
+    onSelect,
+  });
 
   const failure =
     status === 'error'
@@ -36,7 +45,15 @@ export function MapPanel({
   const loading = !failure && (status === 'loading' || layer.status === 'loading');
 
   return (
-    <section className="map-panel" aria-label="Map of candidate restoration sites">
+    <section
+      className="map-panel"
+      aria-label="Map of candidate restoration sites"
+      aria-describedby="map-help"
+    >
+      <p id="map-help" className="visually-hidden">
+        Pan with the arrow keys and zoom with plus and minus. To choose a site with the keyboard,
+        use the Top sites list in the sidebar.
+      </p>
       <div ref={containerRef} className="map-view" />
       {loading && (
         <div className="map-overlay" role="status">
