@@ -1,27 +1,56 @@
 import { useMapView } from '../map/useMapView';
+import { useSitesLayer } from '../map/useSitesLayer';
+import type { LoadStatus } from '../types/site';
+import { Legend } from './Legend';
 
 const API_KEY = import.meta.env.VITE_ARCGIS_API_KEY;
 
-export function MapPanel() {
-  const { containerRef, status, error, usingFallbackBasemap } = useMapView(API_KEY);
+interface Props {
+  dataStatus: LoadStatus;
+  dataError: string | null;
+  geojsonUrl: string | null;
+  selectedId: string | null;
+  onSelect: (id: string | null) => void;
+}
+
+export function MapPanel({ dataStatus, dataError, geojsonUrl, selectedId, onSelect }: Props) {
+  const { containerRef, view, status, error } = useMapView(API_KEY);
+  const layer = useSitesLayer({ view, geojsonUrl, selectedId, onSelect });
+
+  const failure =
+    status === 'error'
+      ? (error ?? 'The map failed to load.')
+      : dataStatus === 'error'
+        ? (dataError ?? 'Site data failed to load.')
+        : layer.status === 'error'
+          ? 'The site layer failed to draw.'
+          : null;
+  const loading = !failure && (status === 'loading' || layer.status === 'loading');
 
   return (
     <section className="map-panel" aria-label="Map of candidate restoration sites">
       <div ref={containerRef} className="map-view" />
-      {status === 'loading' && (
+      {loading && (
         <div className="map-overlay" role="status">
-          Loading map…
+          {status === 'loading' ? 'Loading map…' : 'Loading sites…'}
         </div>
       )}
-      {status === 'error' && (
+      {failure && (
         <div className="map-overlay map-overlay--error" role="alert">
-          <strong>The map could not load.</strong>
-          <span>{error}</span>
+          <strong>Something went wrong.</strong>
+          <span>{failure}</span>
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              window.location.reload();
+            }}
+          >
+            Reload
+          </button>
         </div>
       )}
-      {status === 'ready' && usingFallbackBasemap && (
-        <p className="basemap-note">Basemap: OpenStreetMap (no ArcGIS key set)</p>
-      )}
+      {status === 'ready' && <Legend />}
     </section>
   );
 }

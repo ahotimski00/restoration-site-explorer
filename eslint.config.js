@@ -22,6 +22,9 @@ export default tseslint.config(
     },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      // ArcGIS SDK classes are declared through mixins, which this rule misreads
+      // as "not created by its constructor" for every Layer subclass.
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },

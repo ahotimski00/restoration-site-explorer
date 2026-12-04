@@ -13,9 +13,9 @@ export interface MapViewHandle {
 }
 
 function osmBasemap(): Basemap {
-  // ArcGIS's mixin-based typings trip this rule; OpenStreetMapLayer is a Layer.
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
-  return new Basemap({ baseLayers: [new OpenStreetMapLayer()], title: 'OpenStreetMap' });
+  // Muted so the score colors stand out against OSM's green parks.
+  const osm = new OpenStreetMapLayer({ effect: 'grayscale(90%) opacity(75%)' });
+  return new Basemap({ baseLayers: [osm], title: 'OpenStreetMap' });
 }
 
 /**

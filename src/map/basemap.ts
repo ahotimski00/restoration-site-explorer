@@ -1,7 +1,7 @@
 /** Which basemap to use, decided from the (optional) ArcGIS API key. */
 export type BasemapChoice = { kind: 'arcgis'; styleId: string; apiKey: string } | { kind: 'osm' };
 
-export const ARCGIS_BASEMAP_STYLE = 'arcgis/topographic';
+export const ARCGIS_BASEMAP_STYLE = 'arcgis/light-gray';
 
 /** An ArcGIS basemap style needs a key; without one, fall back to OpenStreetMap. */
 export function chooseBasemap(apiKey: string | undefined): BasemapChoice {
