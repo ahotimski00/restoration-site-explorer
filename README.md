@@ -8,7 +8,14 @@ update with the filters.
 
 **Live app:** https://ahotimski00.github.io/restoration-site-explorer/
 
-![Restoration Site Explorer showing scored hexagons over New Jersey, the filter sidebar and a site details panel](docs/screenshot.png)
+![Restoration Site Explorer showing scored hexagons over New Jersey with the filter sidebar and legend](docs/screenshot.png)
+
+<details>
+<summary>Demo (14 s GIF): filter, pick a top site, ask the assistant</summary>
+
+![Animated demo: unchecking developed open space, raising the minimum score with the keyboard, scrolling to the charts, opening the top site, and sending a question to the placeholder assistant](docs/demo.gif)
+
+</details>
 
 ## What it does
 
@@ -54,7 +61,9 @@ a key it uses the Esri light gray basemap. Keys are visible in the browser
 bundle, so use one restricted to basemaps and to your site's referrer.
 
 Other scripts: `npm test`, `npm run lint`, `npm run typecheck`,
-`npm run format:check`, `npm run build`.
+`npm run format:check`, `npm run build`, and `npm run demo:record` (re-records
+`docs/demo.gif` and `docs/screenshot.png` with headless Chrome and ffmpeg while
+the dev server runs).
 
 The site data is committed at `public/data/sites.geojson` (4.3 MB). To
 rebuild it, see [pipeline/README.md](pipeline/README.md).
